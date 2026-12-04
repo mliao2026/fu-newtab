@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>符的新标签页</title>
+    <link rel="stylesheet" href="newtab.css">
+</head>
+<body>
+    <!-- 视频背景（默认隐藏） -->
+    <video id="bgVideo" class="bg-video" muted loop playsinline autoplay></video>
+
+    <aside class="sidebar liquid-glass">
+        <div class="nav-categories" id="category-list"></div>
+        <div class="bottom-tools">
+            <div class="nav-item settings-gear" id="settingsBtn" title="设置">
+                <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5-.38 1.03-.7 1.62-.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+            </div>
+        </div>
+    </aside>
+
+    <div class="settings-drawer liquid-glass" id="settingsDrawer">
+        <div class="settings-header">
+            <h2>设置</h2>
+            <button class="close-btn" id="closeSettings">×</button>
+        </div>
+        <div class="settings-tabs">
+            <button class="s-tab-btn active" data-stab="appearance">外观设置</button>
+            <button class="s-tab-btn" data-stab="widgets">组件设置</button>
+        </div>
+        <div class="settings-panel" id="panel-appearance">
+            <div class="setting-group">
+                <h3>极简模式</h3>
+                <button class="btn" id="toggleMinimalBtn">开启极简模式</button>
+            </div>
+            <div class="setting-group">
+                <h3>壁纸</h3>
+                <button class="btn" id="uploadWallpaperBtn">上传本地壁纸</button>
+                <input type="file" id="wallpaperInput" accept="image/*" style="display: none;">
+                <button class="btn" id="resetWallpaperBtn" style="margin-top: 5px;">恢复默认</button>
+            </div>
+            <div class="setting-group">
+                <h3>视频背景（MP4）</h3>
+                <button class="btn" id="uploadVideoBtn">上传 MP4 背景</button>
+                <input type="file" id="videoInput" accept="video/mp4,video/webm" style="display:none;">
+                <button class="btn" id="clearVideoBtn" style="margin-top:5px;">清除视频背景</button>
+            </div>
+            <div class="setting-group">
+                <h3>字体颜色</h3>
+                <input type="color" id="textColorInput" style="width: 100%; height: 40px; border: none; cursor: pointer;">
+            </div>
+            <div class="setting-group">
+                <h3>时钟大小</h3>
+                <input type="range" id="clockSizeInput" min="40" max="150" value="110" style="width: 100%;">
+            </div>
+            <div class="setting-group">
+                <h3>时钟位置</h3>
+                <button class="btn" id="toggleClockEdit">开启移动模式</button>
+                <button class="btn" id="resetClockPos" style="margin-top: 5px;">重置位置</button>
+            </div>
+            <div class="setting-group">
+                <h3>主题</h3>
+                <button class="btn" id="themeToggle">切换深浅色</button>
+            </div>
+        </div>
+        <div class="settings-panel hidden" id="panel-widgets">
+            <div class="setting-group">
+                <h3>分类管理</h3>
+                <input type="text" id="newCategoryInput" placeholder="分类名称">
+                <button class="btn primary" id="addCategoryBtn">添加分类</button>
+            </div>
+        </div>
+    </div>
+    <div class="overlay" id="overlay"></div>
+
+    <main class="main-content">
+        <div class="exit-minimal-container">
+            <button id="exitMinimalBtn" class="liquid-glass">退出极简</button>
+        </div>
+
+        <header class="header" id="clockContainer">
+            <div class="greeting" id="greeting">你好</div>
+            <div class="clock" id="clock">00:00</div>
+        </header>
+
+        <div class="content-wrapper">
+            <div class="search-container liquid-glass" id="searchBox">
+                <select class="engine-select" id="engineSelect">
+                    <option value="0">百度</option>
+                    <option value="1">Google</option>
+                    <option value="2">Bing</option>
+                </select>
+                <input type="text" id="searchInput" placeholder="搜索点什么..." autocomplete="off">
+                <button class="search-btn" id="searchBtn">
+                    <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                </button>
+            </div>
+
+            <div class="widgets-container">
+                <div class="widget liquid-glass">
+                    <h3>实时天气</h3>
+                    <div id="weather-content" style="font-size: 15px;">正在定位...</div>
+                </div>
+                <div class="widget liquid-glass">
+                    <h3>待办事项</h3>
+                    <div class="todo-input-wrapper">
+                        <input type="text" id="todoInput" placeholder="添加新任务，按回车键...">
+                    </div>
+                    <ul id="todoList" class="todo-list"></ul>
+                </div>
+                <div class="widget liquid-glass">
+                    <div class="tabs">
+                        <button class="tab-btn active" data-tab="trending">微博热搜</button>
+                        <button class="tab-btn" data-tab="quote">现代名言</button>
+                    </div>
+                    <div class="custom-content">
+                        <ul id="trending-list" class="trending-list"><li>加载中...</li></ul>
+                        <div id="quote-list" class="hidden" style="font-style: italic; line-height: 1.6; font-size: 15px;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="fullscreen-nav hidden" id="fullNav">
+        <div class="fullnav-header">
+            <h1 id="fullNavTitle">分类</h1>
+            <button class="close-btn" id="closeFullNav">×</button>
+        </div>
+        <div class="fullnav-grid" id="navGrid"></div>
+        <div class="fullnav-add">
+            <input type="text" id="siteName" placeholder="名称">
+            <input type="url" id="siteUrl" placeholder="网址">
+            <button class="btn primary" id="addSiteBtn">添加网站</button>
+        </div>
+    </div>
+
+    <script src="newtab.js"></script>
+</body>
+</html>
