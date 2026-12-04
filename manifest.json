@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "符的新标签页",
   "version": "3.0.0",
-  "description": "beta版，使用泄漏版后果自负",
+  "description": "beta版",
   "chrome_url_overrides": {
     "newtab": "newtab.html"
   },
