@@ -334,7 +334,7 @@ function mountVideo(blob) {
     bgVideo.src = currentVideoURL;
     bgVideo.load();
     bgVideo.play().catch(()=>{});
-    bgVideo.classList.add('active'); // ✅ 显示视频
+    bgVideo.classList.add('active'); //  显示视频
     d.body.classList.add('has-video-bg');
     d.body.style.backgroundImage = 'none';
 }
@@ -343,9 +343,9 @@ function unmountVideo() {
     if (currentVideoURL) { URL.revokeObjectURL(currentVideoURL); currentVideoURL = null; }
     bgVideo.removeAttribute('src'); 
     bgVideo.load();
-    bgVideo.classList.remove('active'); // ✅ 隐藏视频
+    bgVideo.classList.remove('active'); //  隐藏视频
     d.body.classList.remove('has-video-bg');
-    applyTheme(); // ✅ 恢复壁纸/渐变
+    applyTheme(); //  恢复壁纸/渐变
 }
 
 (async function restoreVideoBg(){
